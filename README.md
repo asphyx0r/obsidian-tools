@@ -67,9 +67,8 @@ for filesystem or initialization errors, and `2` for invalid arguments.
 
 ## Directory structure
 
-The initializer uses a fixed directory snapshot of the reference vault.
-Its built-in list covers all 97 user directories in that snapshot. The
-`notes/` branch is:
+The initializer uses a fixed set of 104 directories below the vault root.
+Its `notes/` branch is:
 
 ```text
 notes/
@@ -122,13 +121,16 @@ notes/
 |   `-- prompts-source-control/
 |-- watchlists/
 `-- hobbies/
-    |-- warhammer/
-    |-- warhammer40k/
-    |   `-- v11/
-    |-- age-of-sigmar/
-    |-- the-old-world/
-    |-- magic-the-gathering/
-    `-- graffiti/
+    |-- card-games/
+    |   `-- magic-the-gathering/
+    |-- graffiti/
+    `-- wargaming/
+        |-- age-of-sigmar/
+        |-- miniature-painting/
+        |-- the-old-world/
+        |-- warhammer/
+        `-- warhammer40k/
+            `-- v11/
 ```
 
 The `notes/ai/` directory covers AI outside programming and development;
@@ -148,7 +150,7 @@ It also creates the top-level `templates/`, `attachments/`, `archive/`, and
 template categories are created; other notes categories are not mirrored.
 Generic templates can remain directly under `templates/`. The tool also
 creates `archive/tasks/` and `archive/goals/`. The attachment tree includes
-`attachments/archive/` and directories for Docker, health, Warhammer 40,000,
+`attachments/archive/` and directories for Docker, health, wargaming,
 and Hinge. See the [complete directory guide](scripts/README.md).
 
 Empty subdirectories below `notes/` and the empty
@@ -160,8 +162,8 @@ The initializer rejects directory links and Windows reparse points in the root,
 its ancestors, or managed directories. It skips linked custom note directories.
 The snapshot excludes `.git/`, `.githooks/`, `.github/`, and `.obsidian/`.
 
-A new vault contains 98 directories including its root and 40 empty
-`.gitkeep` files, one in each of the 39 leaf directories under `notes/` and
+A new vault contains 105 directories including its root and 41 empty
+`.gitkeep` files, one in each of the 40 leaf directories under `notes/` and
 one in Hinge. Initialization creates directories and these placeholders.
 Notes, template content, attachment files, and vault settings are outside the
 snapshot.

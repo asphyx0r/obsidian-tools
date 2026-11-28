@@ -22,7 +22,8 @@ par défaut du programme.
 | `templates/notes/goals/`                                                   | Modèles pour les objectifs personnels                                                                              |
 | `templates/notes/gtd/`                                                     | Modèles pour les listes et revues GTD                                                                              |
 | `templates/notes/gtd/weekly-schedules/`                                    | Modèles pour les plannings hebdomadaires                                                                           |
-| `templates/notes/hobbies/`                                                 | Modèles de loisirs communs à plusieurs jeux ou catégories                                                          |
+| `templates/notes/hobbies/`                                                 | Modèles de loisirs communs à plusieurs familles                                                                    |
+| `templates/notes/hobbies/wargaming/`                                       | Modèles communs aux jeux de figurines et à la peinture de figurines                                                |
 | `templates/notes/profiles/`                                                | Modèles pour les notes de profils                                                                                  |
 | `templates/notes/recipes/`                                                 | Modèles de recettes et export du template Web Clipper                                                              |
 | `templates/notes/tasks/`                                                   | Modèles pour les listes de tâches                                                                                  |
@@ -41,12 +42,15 @@ par défaut du programme.
 | `notes/projects/`                                                          | Documentation et notes propres aux initiatives suivies dans le Vault                                               |
 | `notes/projects/prompts-source-control/`                                   | Notes Obsidian consacrées au dépôt `Prompts Source Control`                                                        |
 | `notes/hobbies/`                                                           | Racine des notes consacrées aux loisirs et centres d'intérêt                                                       |
-| `notes/hobbies/warhammer/`                                                 | Notes consacrées à Warhammer et aux sujets associés                                                                |
-| `notes/hobbies/warhammer40k/`                                              | Notes consacrées à Warhammer 40,000                                                                                |
-| `notes/hobbies/warhammer40k/v11/`                                          | Notes et références Warhammer 40,000 pour v11                                                                      |
-| `notes/hobbies/age-of-sigmar/`                                             | Notes consacrées à Age of Sigmar                                                                                   |
-| `notes/hobbies/the-old-world/`                                             | Notes consacrées à The Old World                                                                                   |
-| `notes/hobbies/magic-the-gathering/`                                       | Notes consacrées à Magic: The Gathering                                                                            |
+| `notes/hobbies/wargaming/`                                                 | Jeux de figurines et peinture de figurines                                                                         |
+| `notes/hobbies/wargaming/age-of-sigmar/`                                   | Notes consacrées à Age of Sigmar                                                                                   |
+| `notes/hobbies/wargaming/miniature-painting/`                              | Techniques de peinture de figurines applicables à plusieurs jeux                                                   |
+| `notes/hobbies/wargaming/the-old-world/`                                   | Notes consacrées à The Old World                                                                                   |
+| `notes/hobbies/wargaming/warhammer/`                                       | Notes consacrées à Warhammer Fantasy historique                                                                    |
+| `notes/hobbies/wargaming/warhammer40k/`                                    | Notes consacrées à Warhammer 40,000                                                                                |
+| `notes/hobbies/wargaming/warhammer40k/v11/`                                | Notes propres à la version 11 de Warhammer 40,000                                                                  |
+| `notes/hobbies/card-games/`                                                | Jeux de cartes physiques, dont les jeux de cartes à collectionner                                                  |
+| `notes/hobbies/card-games/magic-the-gathering/`                            | Notes consacrées à Magic: The Gathering                                                                            |
 | `notes/hobbies/graffiti/`                                                  | Notes consacrées au graffiti et aux sujets associés                                                                |
 | `notes/books/`                                                             | Notes et documentation relatives aux livres                                                                        |
 | `notes/books/specifications/`                                              | Spécifications régissant la structure, les métadonnées ou le traitement des notes relatives aux livres             |
@@ -96,16 +100,24 @@ par défaut du programme.
 | `attachments/notes/health/medical/`                                        | Pièces jointes associées aux notes sur les sujets médicaux                                                         |
 | `attachments/notes/health/nutrition/`                                      | Pièces jointes associées aux notes sur la nutrition                                                                |
 | `attachments/notes/hobbies/`                                               | Pièces jointes associées aux notes sur les loisirs                                                                 |
-| `attachments/notes/hobbies/warhammer40k/`                                  | Pièces jointes associées aux notes sur Warhammer 40,000                                                            |
-| `attachments/notes/hobbies/warhammer40k/v11/`                              | Pièces jointes associées aux notes sur la version 11 de Warhammer 40,000                                           |
-| `attachments/notes/hobbies/warhammer40k/v11/blood-angels-smooth-slapchop/` | Pièces jointes associées à la note sur la peinture des Blood Angels en smooth slapchop                             |
-| `attachments/notes/hobbies/warhammer40k/v11/captain-tycho-s-blood-angels/` | Pièces jointes associées à la note sur les Blood Angels du capitaine Tycho                                         |
 | `attachments/notes/profiles/`                                              | Pièces jointes associées aux notes de profils                                                                      |
 | `attachments/notes/profiles/hinge/`                                        | Pièces jointes associées aux profils Hinge                                                                         |
 | `archive/`                                                                 | Racine des contenus qui ne sont plus actifs mais doivent être conservés pour leur historique ou leur consultation  |
 | `archive/tasks/`                                                           | Tâches terminées, abandonnées, annulées ou devenues obsolètes, retirées des listes actives                         |
 | `archive/goals/`                                                           | Objectifs qui ne sont plus actifs, afin de conserver leur historique sans encombrer les objectifs courants         |
 | `sandbox/`                                                                 | Notes et fichiers temporaires utilisés pour les essais, expérimentations ou validations avant classement définitif |
+
+Répertoires des pièces jointes de wargaming
+
+| Répertoire                                                                           | Rôle                                                                 |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| `attachments/notes/hobbies/wargaming/`                                               | Pièces jointes associées aux jeux de figurines et à leur peinture    |
+| `attachments/notes/hobbies/wargaming/miniature-painting/`                            | Pièces jointes des techniques de peinture communes                   |
+| `attachments/notes/hobbies/wargaming/miniature-painting/metal-heat/`                 | Pièce jointe de la fiche sur le métal chauffé                        |
+| `attachments/notes/hobbies/wargaming/warhammer40k/`                                  | Pièces jointes des notes sur Warhammer 40,000                        |
+| `attachments/notes/hobbies/wargaming/warhammer40k/blood-angels-smooth-slapchop/`     | Pièces jointes de la recette smooth slapchop des Blood Angels        |
+| `attachments/notes/hobbies/wargaming/warhammer40k/v11/`                              | Pièces jointes des notes propres à la version 11 de Warhammer 40,000 |
+| `attachments/notes/hobbies/wargaming/warhammer40k/v11/captain-tycho-s-blood-angels/` | Pièce jointe de la note sur les Blood Angels du capitaine Tycho      |
 
 Les modèles thématiques se trouvent dans `templates/notes/<catégorie>/`. Les
 catégories reprennent les domaines de `notes/`, sans duplication systématique
@@ -126,8 +138,8 @@ Les sous-répertoires vides de `notes/`, ainsi que le répertoire vide
 conserve tous les fichiers existants, y compris un éventuel marqueur
 `notes/system/windows/.gitkeep` issu d'une initialisation antérieure.
 
-Un Vault neuf comprend 98 répertoires, racine comprise, et 40 fichiers
-`.gitkeep` vides. Chaque dossier feuille sous `notes/` en reçoit un, soit 39
+Un Vault neuf comprend 105 répertoires, racine comprise, et 41 fichiers
+`.gitkeep` vides. Chaque dossier feuille sous `notes/` en reçoit un, soit 40
 au total, et Hinge en reçoit un. L'initialisation crée les répertoires et ces
 marqueurs. Le contenu des notes, des modèles et des pièces jointes ainsi que
 les réglages du Vault sont hors du périmètre de l'instantané.

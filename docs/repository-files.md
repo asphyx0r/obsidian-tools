@@ -559,14 +559,14 @@ optional, deferred, or explicitly excluded from this repository.
 - Notes: Requires Python 3.10 or later and no third-party package. Existing
   directories and files are preserved, repeated execution is idempotent, and
   omitted roots use `G:\Mon Drive\obsidian-vault` on Windows or `~/Obsidian`
-  elsewhere. The built-in list covers the 97 user directories in the
-  reference vault snapshot. It includes notes for Docker, GTD, medical
-  topics, Obsidian, WSL, and watchlists, and attachment paths for archived
-  content, Docker, health, Warhammer 40,000, and Hinge. Template categories
+  elsewhere. The built-in list declares 104 directories below the vault
+  root. It includes notes for Docker, GTD, medical topics, Obsidian, WSL,
+  watchlists, wargaming, and card games, and attachment paths for archived
+  content, Docker, health, wargaming, and Hinge. Template categories
   are declared under `templates/notes/`. Generic templates remain in
   `templates/`. See the [complete directory guide](../scripts/README.md).
-  A new vault contains 98 directories including its root and 40 zero-byte
-  `.gitkeep` files, one in each of the 39 leaf directories under `notes/` and
+  A new vault contains 105 directories including its root and 41 zero-byte
+  `.gitkeep` files, one in each of the 40 leaf directories under `notes/` and
   one in `attachments/notes/profiles/hinge/`. The tool places placeholders in
   empty subdirectories under `notes/` and in the empty Hinge directory, the
   sole attachment directory covered by this rule. It preserves existing

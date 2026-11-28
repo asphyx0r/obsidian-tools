@@ -166,10 +166,13 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
             "attachments/notes/health/medical",
             "attachments/notes/health/nutrition",
             "attachments/notes/hobbies",
-            "attachments/notes/hobbies/warhammer40k",
-            "attachments/notes/hobbies/warhammer40k/v11",
-            "attachments/notes/hobbies/warhammer40k/v11/blood-angels-smooth-slapchop",
-            "attachments/notes/hobbies/warhammer40k/v11/captain-tycho-s-blood-angels",
+            "attachments/notes/hobbies/wargaming",
+            "attachments/notes/hobbies/wargaming/miniature-painting",
+            "attachments/notes/hobbies/wargaming/miniature-painting/metal-heat",
+            "attachments/notes/hobbies/wargaming/warhammer40k",
+            "attachments/notes/hobbies/wargaming/warhammer40k/blood-angels-smooth-slapchop",
+            "attachments/notes/hobbies/wargaming/warhammer40k/v11",
+            "attachments/notes/hobbies/wargaming/warhammer40k/v11/captain-tycho-s-blood-angels",
             "attachments/notes/profiles",
             "attachments/notes/profiles/hinge",
             "notes",
@@ -199,12 +202,15 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
             "notes/fintech",
             "notes/hobbies",
             "notes/hobbies/graffiti",
-            "notes/hobbies/age-of-sigmar",
-            "notes/hobbies/magic-the-gathering",
-            "notes/hobbies/the-old-world",
-            "notes/hobbies/warhammer",
-            "notes/hobbies/warhammer40k",
-            "notes/hobbies/warhammer40k/v11",
+            "notes/hobbies/card-games",
+            "notes/hobbies/card-games/magic-the-gathering",
+            "notes/hobbies/wargaming",
+            "notes/hobbies/wargaming/age-of-sigmar",
+            "notes/hobbies/wargaming/miniature-painting",
+            "notes/hobbies/wargaming/the-old-world",
+            "notes/hobbies/wargaming/warhammer",
+            "notes/hobbies/wargaming/warhammer40k",
+            "notes/hobbies/wargaming/warhammer40k/v11",
             "notes/goals",
             "notes/gtd",
             "notes/gtd/inbox",
@@ -244,6 +250,7 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
             "templates/notes/gtd",
             "templates/notes/gtd/weekly-schedules",
             "templates/notes/hobbies",
+            "templates/notes/hobbies/wargaming",
             "templates/notes/profiles",
             "templates/notes/recipes",
             "templates/notes/tasks",
@@ -290,11 +297,12 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
             "notes/health/medical/.gitkeep",
             "notes/health/nutrition/.gitkeep",
             "notes/hobbies/graffiti/.gitkeep",
-            "notes/hobbies/age-of-sigmar/.gitkeep",
-            "notes/hobbies/magic-the-gathering/.gitkeep",
-            "notes/hobbies/the-old-world/.gitkeep",
-            "notes/hobbies/warhammer/.gitkeep",
-            "notes/hobbies/warhammer40k/v11/.gitkeep",
+            "notes/hobbies/card-games/magic-the-gathering/.gitkeep",
+            "notes/hobbies/wargaming/age-of-sigmar/.gitkeep",
+            "notes/hobbies/wargaming/miniature-painting/.gitkeep",
+            "notes/hobbies/wargaming/the-old-world/.gitkeep",
+            "notes/hobbies/wargaming/warhammer/.gitkeep",
+            "notes/hobbies/wargaming/warhammer40k/v11/.gitkeep",
             "notes/inbox/.gitkeep",
             "notes/obsidian/.gitkeep",
             "notes/profiles/.gitkeep",
@@ -326,17 +334,19 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
                 "notes/system",
                 "notes/system/windows",
                 "notes/hobbies",
-                "notes/hobbies/warhammer40k",
+                "notes/hobbies/card-games",
+                "notes/hobbies/wargaming",
+                "notes/hobbies/wargaming/warhammer40k",
             ):
                 self.assertFalse((root / relative_path / ".gitkeep").exists())
 
         self.assertEqual(actual_gitkeep_files, expected_gitkeep_files)
-        self.assertEqual(gitkeep_contents, [b""] * 40)
+        self.assertEqual(gitkeep_contents, [b""] * 41)
 
     def test_existing_warhammer40k_parent_receives_missing_v11_directory(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = pathlib.Path(temporary_directory).resolve() / "vault"
-            warhammer40k = root / "notes" / "hobbies" / "warhammer40k"
+            warhammer40k = root / "notes" / "hobbies" / "wargaming" / "warhammer40k"
             warhammer40k.mkdir(parents=True)
             note = warhammer40k / "warhammer40k.md"
             note.write_bytes(b"preserve these universe notes\n")
@@ -359,7 +369,7 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
     def test_populated_warhammer_v11_directory_preserves_existing_note(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = pathlib.Path(temporary_directory).resolve() / "vault"
-            v11 = root / "notes" / "hobbies" / "warhammer40k" / "v11"
+            v11 = root / "notes" / "hobbies" / "wargaming" / "warhammer40k" / "v11"
             v11.mkdir(parents=True)
             note = v11 / "army.md"
             note.write_bytes(b"preserve this army list\n")
@@ -371,7 +381,7 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
 
             result, _output = self.initialize(root)
 
-            self.assertEqual(result.directories_existing, 5)
+            self.assertEqual(result.directories_existing, 6)
             self.assertEqual(note.read_bytes(), b"preserve this army list\n")
             self.assertFalse((v11 / ".gitkeep").exists())
             self.assertFalse((v11.parent / ".gitkeep").exists())
@@ -662,10 +672,10 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
         self.assertEqual(exit_code, 0)
         self.assertEqual(stderr, "")
         self.assertFalse(root_exists)
-        self.assertEqual(len(gitkeep_plan_lines), 40)
+        self.assertEqual(len(gitkeep_plan_lines), 41)
         self.assertIn(
-            "Dry-run completed: 98 directories would be created; "
-            "0 directories already exist; 40 .gitkeep files would be "
+            "Dry-run completed: 105 directories would be created; "
+            "0 directories already exist; 41 .gitkeep files would be "
             "created; 0 .gitkeep files already exist.",
             stdout,
         )
@@ -681,8 +691,8 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
             "notes/code/sql",
             "notes/fintech",
             "notes/hobbies/graffiti",
-            "notes/hobbies/magic-the-gathering",
-            "notes/hobbies/warhammer",
+            "notes/hobbies/card-games/magic-the-gathering",
+            "notes/hobbies/wargaming/warhammer",
             "notes/inbox",
             "notes/projects/prompts-source-control",
             "notes/work/datalog",
@@ -710,8 +720,8 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
         self.assertEqual(exit_code, 0)
         self.assertEqual(stderr, "")
         self.assertIn(
-            "Dry-run completed: 75 directories would be created; "
-            "23 directories already exist; 39 .gitkeep files would be "
+            "Dry-run completed: 80 directories would be created; "
+            "25 directories already exist; 40 .gitkeep files would be "
             "created; 0 .gitkeep files already exist.",
             stdout,
         )
@@ -740,14 +750,14 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
             ("", "", ""),
         )
         self.assertIn(
-            "Completed: 98 directories created; 0 directories already "
-            "existed; 40 .gitkeep files created; 0 .gitkeep files already "
+            "Completed: 105 directories created; 0 directories already "
+            "existed; 41 .gitkeep files created; 0 .gitkeep files already "
             "existed.",
             first_stdout,
         )
         repeated_summary = (
-            "Completed: 0 directories created; 98 directories already "
-            "existed; 0 .gitkeep files created; 40 .gitkeep files already "
+            "Completed: 0 directories created; 105 directories already "
+            "existed; 0 .gitkeep files created; 41 .gitkeep files already "
             "existed."
         )
         self.assertIn(repeated_summary, second_stdout)
@@ -831,13 +841,13 @@ class InitializeObsidianVaultStructureTests(unittest.TestCase):
 
     def test_existing_gitkeep_file_is_counted_without_being_modified(self):
         cases = (
-            ("notes/custom", 40),
-            ("notes/devtools/github", 40),
-            ("notes/gtd", 40),
-            ("notes/hobbies/warhammer40k", 40),
-            ("notes/hobbies/warhammer40k/v11", 39),
-            ("notes/system/windows", 40),
-            ("attachments/notes/profiles/hinge", 39),
+            ("notes/custom", 41),
+            ("notes/devtools/github", 41),
+            ("notes/gtd", 41),
+            ("notes/hobbies/wargaming/warhammer40k", 41),
+            ("notes/hobbies/wargaming/warhammer40k/v11", 40),
+            ("notes/system/windows", 41),
+            ("attachments/notes/profiles/hinge", 40),
         )
 
         for relative_path, expected_created in cases:
