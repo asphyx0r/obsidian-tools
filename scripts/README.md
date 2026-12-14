@@ -76,6 +76,17 @@ par défaut du programme.
 | `notes/tasks/backlogs/`                                                    | Tâches, idées ou actions actives mais non planifiées, à prioriser ou traiter ultérieurement                        |
 | `notes/tasks/recurring/`                                                   | Tâches répétitives définies avec une cadence ou une règle de récurrence                                            |
 | `notes/recipes/`                                                           | Recettes de cuisine conservées dans le Vault                                                                       |
+| `notes/sexuality/`                                                         | Notes générales sur la sexualité, le kink et le BDSM                                                               |
+| `notes/sexuality/consent-and-safety/`                                      | Consentement, limites, prévention des risques et accompagnement après une séance                                   |
+| `notes/sexuality/relationships/`                                           | Dynamiques relationnelles, attentes et préférences                                                                 |
+| `notes/sexuality/practices/`                                               | Pratiques sexuelles et notions associées                                                                           |
+| `notes/sexuality/practices/kink/`                                          | Pratiques et notions propres au kink                                                                               |
+| `notes/sexuality/practices/kink/bdsm/`                                     | Pratiques et notions propres au BDSM                                                                               |
+| `notes/sexuality/equipment/`                                               | Fiches, inventaires et comparatifs d'équipements et de petit matériel                                              |
+| `notes/sexuality/places/`                                                  | Hébergements, clubs et autres lieux spécialisés                                                                    |
+| `notes/sexuality/events/`                                                  | Événements, salons, ateliers et rencontres                                                                         |
+| `notes/sexuality/communities/`                                             | Associations, collectifs et plateformes communautaires                                                             |
+| `notes/sexuality/resources/`                                               | Annuaires, bibliographies et sélections documentaires transversales                                                |
 | `notes/tattoo/`                                                            | Notes consacrées aux tatouages                                                                                     |
 | `notes/tattoo/inktober/`                                                   | Listes annuelles de dessins Inktober                                                                               |
 | `notes/profiles/`                                                          | Notes consacrées aux profils                                                                                       |
@@ -138,8 +149,13 @@ Les sous-répertoires vides de `notes/`, ainsi que le répertoire vide
 conserve tous les fichiers existants, y compris un éventuel marqueur
 `notes/system/windows/.gitkeep` issu d'une initialisation antérieure.
 
-Un Vault neuf comprend 105 répertoires, racine comprise, et 41 fichiers
-`.gitkeep` vides. Chaque dossier feuille sous `notes/` en reçoit un, soit 40
+Sous `notes/sexuality/`, les huit dossiers terminaux d'un Vault neuf
+reçoivent chacun un marqueur. Si `places/` contient déjà une note, le
+programme la conserve et ne crée aucun marqueur dans ce dossier. Il ne
+crée aucun dossier `sexuality/` sous `templates/` ou `attachments/`.
+
+Un Vault neuf comprend 116 répertoires, racine comprise, et 49 fichiers
+`.gitkeep` vides. Chaque dossier feuille sous `notes/` en reçoit un, soit 48
 au total, et Hinge en reçoit un. L'initialisation crée les répertoires et ces
 marqueurs. Le contenu des notes, des modèles et des pièces jointes ainsi que
 les réglages du Vault sont hors du périmètre de l'instantané.

@@ -67,7 +67,7 @@ for filesystem or initialization errors, and `2` for invalid arguments.
 
 ## Directory structure
 
-The initializer uses a fixed set of 104 directories below the vault root.
+The initializer uses a fixed set of 115 directories below the vault root.
 Its `notes/` branch is:
 
 ```text
@@ -87,6 +87,17 @@ notes/
 |   |-- backlogs/
 |   `-- recurring/
 |-- recipes/
+|-- sexuality/
+|   |-- consent-and-safety/
+|   |-- relationships/
+|   |-- practices/
+|   |   `-- kink/
+|   |       `-- bdsm/
+|   |-- equipment/
+|   |-- places/
+|   |-- events/
+|   |-- communities/
+|   `-- resources/
 |-- tattoo/
 |   `-- inktober/
 |-- profiles/
@@ -144,6 +155,11 @@ procedures, with a `wsl/` subdirectory for Windows Subsystem for Linux.
 The `notes/tattoo/` directory covers tattoo notes; `notes/tattoo/inktober/`
 holds annual Inktober drawing lists.
 
+The `notes/sexuality/` branch groups notes on sexuality, kink, and BDSM
+by subject. For example, venue comparisons belong in `places/` and notes
+on BDSM practices belong in `practices/kink/bdsm/`. The initializer creates
+these directories only under `notes/`.
+
 It also creates the top-level `templates/`, `attachments/`, `archive/`, and
 `sandbox/` directories. Topic-specific template directories are under
 `templates/notes/`, using the same categories as `notes/`. Only the declared
@@ -162,8 +178,8 @@ The initializer rejects directory links and Windows reparse points in the root,
 its ancestors, or managed directories. It skips linked custom note directories.
 The snapshot excludes `.git/`, `.githooks/`, `.github/`, and `.obsidian/`.
 
-A new vault contains 105 directories including its root and 41 empty
-`.gitkeep` files, one in each of the 40 leaf directories under `notes/` and
+A new vault contains 116 directories including its root and 49 empty
+`.gitkeep` files, one in each of the 48 leaf directories under `notes/` and
 one in Hinge. Initialization creates directories and these placeholders.
 Notes, template content, attachment files, and vault settings are outside the
 snapshot.

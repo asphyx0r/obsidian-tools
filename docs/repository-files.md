@@ -559,14 +559,16 @@ optional, deferred, or explicitly excluded from this repository.
 - Notes: Requires Python 3.10 or later and no third-party package. Existing
   directories and files are preserved, repeated execution is idempotent, and
   omitted roots use `G:\Mon Drive\obsidian-vault` on Windows or `~/Obsidian`
-  elsewhere. The built-in list declares 104 directories below the vault
+  elsewhere. The built-in list declares 115 directories below the vault
   root. It includes notes for Docker, GTD, medical topics, Obsidian, WSL,
-  watchlists, wargaming, and card games, and attachment paths for archived
-  content, Docker, health, wargaming, and Hinge. Template categories
-  are declared under `templates/notes/`. Generic templates remain in
-  `templates/`. See the [complete directory guide](../scripts/README.md).
-  A new vault contains 105 directories including its root and 41 zero-byte
-  `.gitkeep` files, one in each of the 40 leaf directories under `notes/` and
+  watchlists, wargaming, and card games. The `notes/sexuality/` branch
+  adds ten subdirectories, including `practices/kink/bdsm/`. Attachment
+  paths cover archived content, Docker, health, wargaming, and Hinge.
+  Template categories are declared under `templates/notes/`. Generic
+  templates remain in `templates/`. See the
+  [complete directory guide](../scripts/README.md).
+  A new vault contains 116 directories including its root and 49 zero-byte
+  `.gitkeep` files, one in each of the 48 leaf directories under `notes/` and
   one in `attachments/notes/profiles/hinge/`. The tool places placeholders in
   empty subdirectories under `notes/` and in the empty Hinge directory, the
   sole attachment directory covered by this rule. It preserves existing
@@ -725,7 +727,8 @@ optional, deferred, or explicitly excluded from this repository.
 - Type: `file`
 - Status: `required`
 - Goal: Verifies the default vault tree with selected topic template
-  directories, recursive note `.gitkeep` creation,
+  directories, preservation of an existing note in `notes/sexuality/places/`,
+  recursive note `.gitkeep` creation,
   Hinge attachment `.gitkeep` creation and preservation,
   side-effect-free dry runs, system-directory isolation, data preservation,
   argument validation, ancestor and broken-link rejection, preflight failures
