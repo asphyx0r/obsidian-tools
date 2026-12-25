@@ -559,21 +559,22 @@ optional, deferred, or explicitly excluded from this repository.
 - Notes: Requires Python 3.10 or later and no third-party package. Existing
   directories and files are preserved, repeated execution is idempotent, and
   omitted roots use `G:\Mon Drive\obsidian-vault` on Windows or `~/Obsidian`
-  elsewhere. The built-in list declares 115 directories below the vault
+  elsewhere. The built-in list declares 130 directories below the vault
   root. It includes notes for Docker, GTD, medical topics, Obsidian, WSL,
-  watchlists, wargaming, and card games. The `notes/sexuality/` branch
+  watchlists, wargaming, card games, video games, training, general knowledge,
+  and Datalog clients. The `notes/sexuality/` branch
   adds ten subdirectories, including `practices/kink/bdsm/`. Attachment
   paths cover archived content, Docker, health, wargaming, and Hinge.
-  Template categories are declared under `templates/notes/`. Generic
-  templates remain in `templates/`. See the
+  Shared templates go in `templates/common/`. Topic-specific templates have
+  their own categories under `templates/notes/`. See the
   [complete directory guide](../scripts/README.md).
-  A new vault contains 116 directories including its root and 49 zero-byte
-  `.gitkeep` files, one in each of the 48 leaf directories under `notes/` and
+  A new vault contains 131 directories including its root and 55 zero-byte
+  `.gitkeep` files, one in each of the 54 leaf directories under `notes/` and
   one in `attachments/notes/profiles/hinge/`. The tool places placeholders in
   empty subdirectories under `notes/` and in the empty Hinge directory, the
   sole attachment directory covered by this rule. It preserves existing
-  markers, including any legacy `notes/system/windows/.gitkeep`. It reports
-  directory and `.gitkeep` outcomes separately and rejects directory links
+  markers in parents such as `notes/system/windows/` and `notes/work/datalog/`.
+  It reports directory and `.gitkeep` outcomes separately and rejects directory links
   and Windows reparse points in managed directories or their ancestors.
   The snapshot excludes `.git/`, `.githooks/`, `.github/`, and `.obsidian/`,
   along with note, template, and attachment files.
@@ -726,8 +727,8 @@ optional, deferred, or explicitly excluded from this repository.
 
 - Type: `file`
 - Status: `required`
-- Goal: Verifies the default vault tree with selected topic template
-  directories, preservation of an existing note in `notes/sexuality/places/`,
+- Goal: Verifies the complete default vault tree, preservation of a legacy
+  `notes/work/datalog/.gitkeep` and an existing note in `notes/sexuality/places/`,
   recursive note `.gitkeep` creation,
   Hinge attachment `.gitkeep` creation and preservation,
   side-effect-free dry runs, system-directory isolation, data preservation,

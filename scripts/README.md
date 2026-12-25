@@ -10,7 +10,8 @@ par défaut du programme.
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `<racine-du-Vault>/`                                                       | Répertoire racine du Vault et point d'ancrage de tous les autres répertoires créés par le programme                |
 | `templates/`                                                               | Modèles Markdown réutilisables servant à créer des notes homogènes dans le Vault                                   |
-| `templates/notes/`                                                         | Modèles de notes classés selon les catégories de notes/                                                            |
+| `templates/common/`                                                        | Modèles communs à plusieurs catégories de notes                                                                    |
+| `templates/notes/`                                                         | Modèles de notes classés par thème                                                                                 |
 | `templates/notes/ai/`                                                      | Modèles consacrés à l’intelligence artificielle hors développement                                                 |
 | `templates/notes/ai/chatgpt/`                                              | Modèles pour les usages de ChatGPT hors développement                                                              |
 | `templates/notes/books/`                                                   | Modèles pour les notes de livres                                                                                   |
@@ -19,21 +20,31 @@ par défaut du programme.
 | `templates/notes/devtools/git/`                                            | Modèles pour les références Git et les arborescences de dépôts                                                     |
 | `templates/notes/devtools/github/`                                         | Modèles consacrés à GitHub                                                                                         |
 | `templates/notes/devtools/github/repositories/`                            | Modèles pour les fiches de dépôts GitHub                                                                           |
+| `templates/notes/general-knowledge/`                                       | Modèles de notes de culture générale                                                                               |
 | `templates/notes/goals/`                                                   | Modèles pour les objectifs personnels                                                                              |
 | `templates/notes/gtd/`                                                     | Modèles pour les listes et revues GTD                                                                              |
 | `templates/notes/gtd/weekly-schedules/`                                    | Modèles pour les plannings hebdomadaires                                                                           |
 | `templates/notes/hobbies/`                                                 | Modèles de loisirs communs à plusieurs familles                                                                    |
 | `templates/notes/hobbies/wargaming/`                                       | Modèles communs aux jeux de figurines et à la peinture de figurines                                                |
 | `templates/notes/profiles/`                                                | Modèles pour les notes de profils                                                                                  |
+| `templates/notes/projects/`                                                | Modèles pour les notes classées dans `notes/projects/`                                                             |
 | `templates/notes/recipes/`                                                 | Modèles de recettes et export du template Web Clipper                                                              |
+| `templates/notes/restaurants/`                                             | Modèles de fiches de restaurants                                                                                   |
+| `templates/notes/second-hand-sales/`                                       | Modèles pour les ventes d'occasion                                                                                 |
+| `templates/notes/system/`                                                  | Modèles de notes sur les systèmes d'exploitation                                                                   |
 | `templates/notes/tasks/`                                                   | Modèles pour les listes de tâches                                                                                  |
 | `templates/notes/tattoo/`                                                  | Modèles consacrés au tatouage                                                                                      |
 | `templates/notes/tattoo/inktober/`                                         | Modèles pour les listes annuelles Inktober                                                                         |
 | `notes/`                                                                   | Racine principale des notes actives, organisées par domaine, usage ou sujet                                        |
 | `notes/inbox/`                                                             | Notes capturées rapidement et conservées temporairement avant leur classement définitif                            |
 | `notes/fintech/`                                                           | Notes consacrées à la FinTech et aux sujets bancaires ou financiers associés                                       |
+| `notes/general-knowledge/`                                                 | Notes de culture générale                                                                                          |
 | `notes/work/`                                                              | Notes liées à l'activité professionnelle                                                                           |
 | `notes/work/datalog/`                                                      | Notes professionnelles consacrées à Datalog                                                                        |
+| `notes/work/datalog/clients/`                                              | Notes professionnelles classées par client de Datalog                                                              |
+| `notes/work/datalog/clients/agache/`                                       | Notes relatives à Agache                                                                                           |
+| `notes/work/datalog/clients/airbus/`                                       | Notes relatives à Airbus                                                                                           |
+| `notes/work/datalog/clients/motherson/`                                    | Notes relatives à Motherson                                                                                        |
 | `notes/code/`                                                              | Notes, références et extraits classés par technologie de programmation ou de script                                |
 | `notes/code/python/`                                                       | Notes, références, commandes et extraits de code relatifs à Python                                                 |
 | `notes/code/powershell/`                                                   | Notes, références, commandes et extraits de code relatifs à PowerShell                                             |
@@ -48,9 +59,12 @@ par défaut du programme.
 | `notes/hobbies/wargaming/the-old-world/`                                   | Notes consacrées à The Old World                                                                                   |
 | `notes/hobbies/wargaming/warhammer/`                                       | Notes consacrées à Warhammer Fantasy historique                                                                    |
 | `notes/hobbies/wargaming/warhammer40k/`                                    | Notes consacrées à Warhammer 40,000                                                                                |
+| `notes/hobbies/wargaming/warhammer40k/v01/`                                | Notes propres à la version 1 de Warhammer 40,000                                                                   |
 | `notes/hobbies/wargaming/warhammer40k/v11/`                                | Notes propres à la version 11 de Warhammer 40,000                                                                  |
 | `notes/hobbies/card-games/`                                                | Jeux de cartes physiques, dont les jeux de cartes à collectionner                                                  |
 | `notes/hobbies/card-games/magic-the-gathering/`                            | Notes consacrées à Magic: The Gathering                                                                            |
+| `notes/hobbies/gaming/`                                                    | Notes consacrées aux jeux vidéo                                                                                    |
+| `notes/hobbies/gaming/marvel-strike-force/`                                | Notes consacrées à Marvel Strike Force                                                                             |
 | `notes/hobbies/graffiti/`                                                  | Notes consacrées au graffiti et aux sujets associés                                                                |
 | `notes/books/`                                                             | Notes et documentation relatives aux livres                                                                        |
 | `notes/books/specifications/`                                              | Spécifications régissant la structure, les métadonnées ou le traitement des notes relatives aux livres             |
@@ -99,6 +113,7 @@ par défaut du programme.
 | `notes/health/`                                                            | Notes consacrées à la santé                                                                                        |
 | `notes/health/medical/`                                                    | Notes et références sur les sujets médicaux                                                                        |
 | `notes/health/nutrition/`                                                  | Notes consacrées à la nutrition et à l'alimentation                                                                |
+| `notes/health/training/`                                                   | Notes et suivi des séances d'entraînement physique                                                                 |
 | `notes/watchlists/`                                                        | Listes de veille et de suivi                                                                                       |
 | `attachments/`                                                             | Images, documents et autres fichiers joints référencés par les notes du Vault                                      |
 | `attachments/archive/`                                                     | Pièces jointes associées aux contenus archivés                                                                     |
@@ -130,10 +145,10 @@ Répertoires des pièces jointes de wargaming
 | `attachments/notes/hobbies/wargaming/warhammer40k/v11/`                              | Pièces jointes des notes propres à la version 11 de Warhammer 40,000 |
 | `attachments/notes/hobbies/wargaming/warhammer40k/v11/captain-tycho-s-blood-angels/` | Pièce jointe de la note sur les Blood Angels du capitaine Tycho      |
 
-Les modèles thématiques se trouvent dans `templates/notes/<catégorie>/`. Les
-catégories reprennent les domaines de `notes/`, sans duplication systématique
-de tous ses sous-répertoires. Les modèles génériques peuvent rester dans
-`templates/`. Les pièces jointes sont réparties entre `attachments/archive/`
+Les modèles communs se trouvent dans `templates/common/` et les modèles
+thématiques dans `templates/notes/<catégorie>/`. Les catégories de modèles
+sont définies indépendamment de l'arborescence de `notes/`.
+Les pièces jointes sont réparties entre `attachments/archive/`
 et `attachments/notes/`. Sous `attachments/notes/`, les dossiers propres à une
 note suivent les catégories déclarées dans la liste ci-dessus.
 
@@ -146,16 +161,16 @@ parent déjà présent est conservé sans modification.
 Les sous-répertoires vides de `notes/`, ainsi que le répertoire vide
 `attachments/notes/profiles/hinge/`, reçoivent un `.gitkeep` vide. Dans
 `attachments/`, cette règle s'applique uniquement à Hinge. Le programme
-conserve tous les fichiers existants, y compris un éventuel marqueur
-`notes/system/windows/.gitkeep` issu d'une initialisation antérieure.
+conserve tous les fichiers existants, y compris les anciens marqueurs
+dans `notes/system/windows/` et `notes/work/datalog/`.
 
 Sous `notes/sexuality/`, les huit dossiers terminaux d'un Vault neuf
 reçoivent chacun un marqueur. Si `places/` contient déjà une note, le
 programme la conserve et ne crée aucun marqueur dans ce dossier. Il ne
 crée aucun dossier `sexuality/` sous `templates/` ou `attachments/`.
 
-Un Vault neuf comprend 116 répertoires, racine comprise, et 49 fichiers
-`.gitkeep` vides. Chaque dossier feuille sous `notes/` en reçoit un, soit 48
+Un Vault neuf comprend 131 répertoires, racine comprise, et 55 fichiers
+`.gitkeep` vides. Chaque dossier feuille sous `notes/` en reçoit un, soit 54
 au total, et Hinge en reçoit un. L'initialisation crée les répertoires et ces
 marqueurs. Le contenu des notes, des modèles et des pièces jointes ainsi que
 les réglages du Vault sont hors du périmètre de l'instantané.

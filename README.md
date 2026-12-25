@@ -67,7 +67,7 @@ for filesystem or initialization errors, and `2` for invalid arguments.
 
 ## Directory structure
 
-The initializer uses a fixed set of 115 directories below the vault root.
+The initializer uses a fixed set of 130 directories below the vault root.
 Its `notes/` branch is:
 
 ```text
@@ -81,7 +81,8 @@ notes/
 |   `-- weekly-schedules/
 |-- health/
 |   |-- medical/
-|   `-- nutrition/
+|   |-- nutrition/
+|   `-- training/
 |-- tasks/
 |   |-- daily/
 |   |-- backlogs/
@@ -104,8 +105,13 @@ notes/
 |-- books/
 |   `-- specifications/
 |-- fintech/
+|-- general-knowledge/
 |-- work/
 |   `-- datalog/
+|       `-- clients/
+|           |-- agache/
+|           |-- airbus/
+|           `-- motherson/
 |-- ai/
 |   `-- chatgpt/
 |-- code/
@@ -134,6 +140,8 @@ notes/
 `-- hobbies/
     |-- card-games/
     |   `-- magic-the-gathering/
+    |-- gaming/
+    |   `-- marvel-strike-force/
     |-- graffiti/
     `-- wargaming/
         |-- age-of-sigmar/
@@ -141,6 +149,7 @@ notes/
         |-- the-old-world/
         |-- warhammer/
         `-- warhammer40k/
+            |-- v01/
             `-- v11/
 ```
 
@@ -161,25 +170,27 @@ on BDSM practices belong in `practices/kink/bdsm/`. The initializer creates
 these directories only under `notes/`.
 
 It also creates the top-level `templates/`, `attachments/`, `archive/`, and
-`sandbox/` directories. Topic-specific template directories are under
-`templates/notes/`, using the same categories as `notes/`. Only the declared
-template categories are created; other notes categories are not mirrored.
-Generic templates can remain directly under `templates/`. The tool also
-creates `archive/tasks/` and `archive/goals/`. The attachment tree includes
-`attachments/archive/` and directories for Docker, health, wargaming,
-and Hinge. See the [complete directory guide](scripts/README.md).
+`sandbox/` directories. Shared templates go in `templates/common/`.
+The initializer creates the declared categories under `templates/notes/`
+independently of the `notes/` tree. For example, it creates
+`templates/notes/restaurants/` even when `notes/restaurants/` is absent.
+The tool also creates `archive/tasks/` and `archive/goals/`.
+The attachment tree includes `attachments/archive/` and directories for
+Docker, health, wargaming, and Hinge. See the
+[complete directory guide](scripts/README.md).
 
 Empty subdirectories below `notes/` and the empty
 `attachments/notes/profiles/hinge/` directory receive a zero-byte `.gitkeep`.
 Within `attachments/`, this rule applies only to Hinge. The initializer
-preserves existing files, including any legacy `notes/system/windows/.gitkeep`.
+preserves existing files, including legacy markers in `notes/system/windows/`
+and `notes/work/datalog/`.
 A `.gitkeep` that is a directory, link, or other non-regular entry is rejected.
 The initializer rejects directory links and Windows reparse points in the root,
 its ancestors, or managed directories. It skips linked custom note directories.
 The snapshot excludes `.git/`, `.githooks/`, `.github/`, and `.obsidian/`.
 
-A new vault contains 116 directories including its root and 49 empty
-`.gitkeep` files, one in each of the 48 leaf directories under `notes/` and
+A new vault contains 131 directories including its root and 55 empty
+`.gitkeep` files, one in each of the 54 leaf directories under `notes/` and
 one in Hinge. Initialization creates directories and these placeholders.
 Notes, template content, attachment files, and vault settings are outside the
 snapshot.
