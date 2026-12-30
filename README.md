@@ -79,12 +79,15 @@ for filesystem or initialization errors, and `2` for invalid arguments.
 ### Update a note's table of contents
 
 Set `toc: true` in the note's YAML front matter. Put `[TOC]` on its own
-line before the first section to include. For example, with BitDownToc on
-your `PATH`, preview the change from the repository root on Windows.
-Replace the sample path with your note's path.
+line before the first section to include.
+
+With BitDownToc on your `PATH`, run this preview from the root of
+`obsidian-tools` in PowerShell. Replace `Ma note.md` with the path to your
+note relative to the vault root. Keep the quotes around the full path
+because it contains spaces.
 
 ```powershell
-python scripts/update-obsidian-toc.py --dry-run "C:\Vault\Guide.md"
+python scripts/update-obsidian-toc.py --dry-run "G:\Mon Drive\obsidian-vault\Ma note.md"
 ```
 
 Review the diff, then omit `--dry-run` to apply it. Keep the generated

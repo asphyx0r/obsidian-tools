@@ -57,7 +57,18 @@ contrôles s’appliquent aussi en simulation et aux notes désactivées.
 
 ## Prévisualiser le changement
 
-Si le dossier de BitDownToc figure dans le `PATH`, lancez la simulation.
+Si BitDownToc figure dans le `PATH`, ouvrez PowerShell à la racine du dépôt
+`obsidian-tools`. Pour prévisualiser le sommaire d’une note du coffre sans
+modifier le fichier, lancez cette commande.
+
+```powershell
+python scripts/update-obsidian-toc.py --dry-run "G:\Mon Drive\obsidian-vault\Ma note.md"
+```
+
+Remplacez `Ma note.md` par le chemin de la note depuis la racine du coffre.
+Gardez le chemin entier entre guillemets à cause de l’espace dans `Mon Drive`.
+
+Pour la note de test préparée plus haut, utilisez le chemin suivant.
 
 ```powershell
 python scripts/update-obsidian-toc.py --dry-run "C:\Vault de test\Guide.md"

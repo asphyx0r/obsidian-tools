@@ -563,7 +563,8 @@ optional, deferred, or explicitly excluded from this repository.
 - Goal: Documents setup and usage of the updater in French.
 - Usage: Follow the [guide](../scripts/update-obsidian-toc.md) to prepare
   a note, preview the change and apply it.
-- Notes: Covers executable lookup, warnings and exit codes.
+- Notes: Covers Windows paths with spaces, executable lookup, warnings
+  and exit codes.
 
 ### `scripts/initialize-obsidian-vault-structure.py`
 
