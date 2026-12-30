@@ -1,10 +1,12 @@
 # obsidian-tools
 
-`obsidian-tools` provides a Python command-line tool that creates a standard
-directory structure for an Obsidian vault. Existing directories are preserved,
-so the command can be run again safely when the vault structure already exists.
+`obsidian-tools` provides two Python commands. One initializes an Obsidian
+vault's directory structure. The other updates the table of contents in a
+single note. Both support `--dry-run`.
 
 ## Features
+
+### Vault initializer
 
 - Creates the repository's standard notes, templates, attachments, archive,
   and sandbox directories.
@@ -16,13 +18,22 @@ so the command can be run again safely when the vault structure already exists.
 - Accepts an explicit vault root on Windows, Linux, and macOS.
 - Reports directory and `.gitkeep` outcomes separately.
 
+### Table of contents updater
+
+- Processes one UTF-8 note with the YAML boolean `toc: true`.
+- Links to level 2 and 3 headings using Obsidian wikilinks.
+- Preserves the YAML and all content outside the table of contents.
+
 ## Requirements
 
-- Python 3.10 or later.
-
-No third-party Python package is required.
+Both commands require Python 3.10 or later. The initializer uses only the
+standard library. The table of contents updater also requires PyYAML and
+BitDownToc (Windows executable `bitdowntoc_windows.exe`). See the
+[setup and usage guide in French](scripts/update-obsidian-toc.md).
 
 ## Usage
+
+### Initialize a vault
 
 Run the tool from the repository root and provide the target vault explicitly:
 
@@ -64,6 +75,24 @@ still interrupt execution. Such errors report that initialization may be
 partial; created entries are not rolled back. A complete vault needs no write
 access when nothing needs to be created. Exit codes are `0` for success, `1`
 for filesystem or initialization errors, and `2` for invalid arguments.
+
+### Update a note's table of contents
+
+Set `toc: true` in the note's YAML front matter. Put `[TOC]` on its own
+line before the first section to include.
+
+With BitDownToc on your `PATH`, run this preview from the root of
+`obsidian-tools` in PowerShell. Replace `Ma note.md` with the path to your
+note relative to the vault root. Keep the quotes around the full path
+because it contains spaces.
+
+```powershell
+python scripts/update-obsidian-toc.py --dry-run "G:\Mon Drive\obsidian-vault\Ma note.md"
+```
+
+Review the diff, then omit `--dry-run` to apply it. Keep the generated
+comments for future updates. To select a specific executable, pass
+`--bitdowntoc-path PATH`. An invalid explicit path stops the command.
 
 ## Directory structure
 
