@@ -211,20 +211,23 @@ def scan(body: str) -> tuple[Block | None, list[Heading]]:
             if comment_end in raw:
                 comment_end = ""
             continue
+        # Measure indentation at four-column tab stops, preserving raw offsets.
+        expanded = raw.expandtabs(4)
+        indent = len(expanded) - len(expanded.lstrip(" "))
         if fence:
             if (
-                len(raw) - len(raw.lstrip(" ")) <= fence_indent + 3
+                indent <= fence_indent + 3
                 and stripped.startswith(fence)
                 and not stripped.strip(fence[0])
             ):
                 fence = ""
             continue
-        if raw.startswith(("    ", "\t")):
+        if indent >= 4:
             continue
         # A code fence can begin in a list. A backtick in its info string
         # instead indicates inline code, e.g. ```example```.
         opening = re.match(
-            r" {0,3}((?:[-+*]|\d{1,9}[.)])[ \t]+)?(`{3,}|~{3,})(.*)", raw
+            r" {0,3}((?:[-+*]|\d{1,9}[.)]) +)?(`{3,}|~{3,})(.*)", expanded
         )
         if opening and (opening[2][0] == "~" or "`" not in opening[3]):
             fence = opening[2]

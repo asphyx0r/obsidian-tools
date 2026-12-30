@@ -319,10 +319,20 @@ class UpdateObsidianTocTests(unittest.TestCase):
                 expected = HEADER + sample + block(LINKS) + HEADINGS + sample
                 self.assertEqual(self.note.read_bytes(), expected.encode())
 
+    def test_tab_indented_fence_keeps_the_example_toc_inside_code(self):
+        for fence, indent in (("```", "\t"), ("~~~", " \t")):
+            with self.subTest(fence=fence, indent=indent):
+                sample = f"{fence}md\n{indent}{fence}\n[TOC]{HEADINGS}{fence}\n"
+                self.note.write_bytes((HEADER + sample + HEADINGS).encode())
+                before = self.snapshot()
+                _, warning = self.cli(*self.args)
+                self.assertEqual(self.snapshot(), before)
+                self.assertIn("No [TOC] marker", warning)
+
     def test_list_fences_and_inline_backticks_do_not_mask_actual_headings(self):
-        for prefix in ("- ", "1. "):
+        for prefix, columns in (("- ", 2), ("1. ", 3), ("-\t", 7)):
             with self.subTest(prefix=prefix):
-                indent = " " * len(prefix)
+                indent = " " * columns
                 sample = (
                     f"{prefix}~~~md\n{indent}[TOC]\n{indent}## Example\n{indent}~~~\n"
                 )
