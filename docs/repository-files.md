@@ -514,12 +514,10 @@ optional, deferred, or explicitly excluded from this repository.
 
 - Type: `file`
 - Status: `required`
-- Goal: Introduces the Obsidian vault-structure CLI, requirements, usage, and
-  license.
-- Usage: Read before running the project script against an Obsidian vault.
-- Notes: Documents Python 3.10 or later, the absence of third-party packages,
-  platform-specific default roots, `--dry-run`, the created directory tree,
-  contribution policy, and MIT licensing.
+- Goal: Introduces the vault initializer and the table of contents updater.
+- Usage: Check each command's requirements and preview changes with `--dry-run`.
+- Notes: Both commands require Python 3.10 or later. Only the updater needs
+  PyYAML and BitDownToc.
 
 ### `SECURITY.md`
 
@@ -546,8 +544,26 @@ optional, deferred, or explicitly excluded from this repository.
 - Goal: Stores user-facing scripts that implement `obsidian-tools` behavior.
 - Usage: Keep project functionality here, separate from generic repository
   maintenance tools under `tools/`.
-- Notes: The directory currently contains the Obsidian vault-structure
-  initializer.
+- Notes: Contains the vault initializer, the table of contents updater and
+  their user guides.
+
+### `scripts/update-obsidian-toc.py`
+
+- Type: `file`
+- Status: `required`
+- Goal: Updates the table of contents in one note with `toc: true`.
+- Usage: Preview with `python scripts/update-obsidian-toc.py --dry-run NOTE`.
+- Notes: Links to H2 and H3 headings and preserves the YAML and all text
+  outside the table of contents.
+
+### `scripts/update-obsidian-toc.md`
+
+- Type: `file`
+- Status: `required`
+- Goal: Documents setup and usage of the updater in French.
+- Usage: Follow the [guide](../scripts/update-obsidian-toc.md) to prepare
+  a note, preview the change and apply it.
+- Notes: Covers executable lookup, warnings and exit codes.
 
 ### `scripts/initialize-obsidian-vault-structure.py`
 
@@ -739,6 +755,15 @@ optional, deferred, or explicitly excluded from this repository.
   `python -B -m unittest tests.test_initialize_obsidian_vault_structure`.
 - Notes: Uses only `unittest` and the Python standard library, isolates writes
   in temporary directories, and never modifies a live Obsidian vault.
+
+### `tests/test_update_obsidian_toc.py`
+
+- Type: `file`
+- Status: `required`
+- Goal: Checks note selection, link generation and safe updates.
+- Usage: Run
+  `python -B -m unittest discover -s tests -p "test_update_obsidian_toc.py"`.
+- Notes: Uses temporary notes and simulates BitDownToc.
 
 ### `tests/test_release_artifacts.py`
 
