@@ -764,7 +764,8 @@ optional, deferred, or explicitly excluded from this repository.
 - Goal: Checks note selection, link generation and safe updates.
 - Usage: Run
   `python -B -m unittest discover -s tests -p "test_update_obsidian_toc.py"`.
-- Notes: Uses temporary notes and simulates BitDownToc.
+- Notes: Uses temporary notes and simulates BitDownToc. Covers tab indentation
+  in fenced code blocks and lists.
 
 ### `tests/test_release_artifacts.py`
 
